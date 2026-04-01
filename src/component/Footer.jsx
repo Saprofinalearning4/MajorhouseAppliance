@@ -21,10 +21,10 @@ const Footer = () => {
         </div>
         <div className='col-md-4'>
           <h2 className='text-light text-center'><u>Stay connected</u></h2>
-          <p className='text-light text-center'>0105024877</p> <br />
-          <p className='text-light text-center'>mbuvim534@gmail.com</p> <br />
-          <p className='text-light text-center'>Rasvinamose</p> <br />
-          <p className='text-light text-center'>Moses74808</p> <br />
+          <div id='i'><img src="/images/fb.png" alt="" className='image' id='img'/>&nbsp;&nbsp;&nbsp;&nbsp;<p className='text-light text-center'>0105024877</p></div> <br />
+          <div id='i'><img src="/images/email.jpeg" alt="" className='image' id='img'/>&nbsp;&nbsp;&nbsp;&nbsp;<p className='text-light text-center'>mbuvim534@gmail.com</p></div> <br />
+          <div id='i'><img src="/images/whatsapp.png" alt="" className='image'id='img'/>&nbsp;&nbsp;&nbsp;&nbsp;<p className='text-light text-center'>Rasvinamose</p></div> <br />
+          <div id='i'><img src="/images/ig.jpeg" alt="" className='image'id='img'/>&nbsp;&nbsp;&nbsp;&nbsp;<p className='text-light text-center'>Moses74808</p></div> <br />
         </div>
         <footer>
           {/* <marquee behavior="" direction="" className='text-light text-center' >Developed by Saprofina</marquee> */}

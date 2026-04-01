@@ -35,7 +35,7 @@ const Getproduct = () => {
   },[]);
   return (
     <div className='row' id='mose'>
-      <h3>Available product</h3>
+      <h3>Available House Appliance</h3>
       <Mycarousel/>
 
       {/*binding variables  */}

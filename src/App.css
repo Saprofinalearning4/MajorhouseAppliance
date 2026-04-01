@@ -45,3 +45,21 @@
 #sesmo{
   font-size: 20px;
 }
+.image{
+  height:30px;
+}
+#i{
+  display: flex;
+}
+#mose{
+  border-radius: 20px;
+  border-width: 100%;
+  border-color: black;
+
+}
+nav{
+  text-align: center;
+}
+#img{
+  margin-right: 5px;
+}
