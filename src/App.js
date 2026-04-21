@@ -8,7 +8,6 @@ import Signup from './component/Signup';
 import Mpesapayment from './component/Mpesapaymnent';
 import Getproduct from './component/Getproduct';
 import Footer from './component/Footer';
-import { Component as images } from 'react';
 function App() {
   return (
     <Router>

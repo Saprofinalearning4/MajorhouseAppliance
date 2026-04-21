@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react'
-import image from '../logo.svg'
+
 import { useLocation } from 'react-router-dom'
 import axios from 'axios';
+import { useState } from 'react';
 const Mpesapayment = () => {
   // declaring state variable
   const {product}=useLocation().state ||{};
