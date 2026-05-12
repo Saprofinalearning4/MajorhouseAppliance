@@ -3,88 +3,168 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const Addproduct = () => {
-  // declaring state variables
-  const [product_name,setProductName] = useState("")
-  const[product_description,setProductDescription] = useState("")
-  const[product_cost,setProductCost] = useState("")
-  const[product_photo,setProductPhoto] =useState("")
 
-  // status messages
-  const[Loading,setLoading] = useState("")
-  const[error,setError] = useState("")
-  const[success,setSuccess] =useState("")
+  // STATE VARIABLES
+  const [product_name, setProductName] = useState("")
+  const [product_description, setProductDescription] = useState("")
+  const [product_cost, setProductCost] = useState("")
+  const [product_photo, setProductPhoto] = useState("")
 
-  // function add product to database
-  const handleSubmit = async(e) =>{
-    e.preventDefault();
-    setLoading("relax...")
+  // STATUS MESSAGES
+  const [loading, setLoading] = useState("")
+  const [error, setError] = useState("")
+  const [success, setSuccess] = useState("")
+
+  // FUNCTION TO ADD PRODUCT
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+
+    setLoading("Please wait...")
+    setError("")
+    setSuccess("")
 
     try {
-      // retrieving the product details
-      const formData = new FormData();
-      formData.append("product_name",product_name)
-      formData.append("product_description",product_description)
-      formData.append("product_cost",product_cost)
-      formData.append("product_photo",product_photo)
+      const formData = new FormData()
 
-      // adding base url to post data
-      const response = await axios.post("https://moseshyrax.alwaysdata.net/api/add_product", formData)
+      formData.append("product_name", product_name)
+      formData.append("product_description", product_description)
+      formData.append("product_cost", product_cost)
+      formData.append("product_photo", product_photo)
+
+      const response = await axios.post(
+        "https://moseshyrax.alwaysdata.net/api/add_product",
+        formData
+      )
+
       setLoading("")
       setSuccess(response.data.success)
+
     } catch (error) {
       setError(error.message)
+      setLoading("")
     }
   }
-  
 
   return (
-    <div className='row justify-content-center'id='signboxxx'>
-      <div className='col-md-6 card shadow m-3 p-4' id='name'>
-        <h1>Add HouseAppliance</h1>
-        {/* binding variables */}
-        {Loading} <br />
-        {error} <br />
-        {success} <br />
-        <nav>
-          <Link to="/" className='btn btn-dark'>GET ALL AVAILABLE HOUSE APPLIANCE</Link>
-        </nav>
-        <form onSubmit={handleSubmit}>
-          
-          <input type="text" 
-          placeholder='Product name' 
-          className='form-control'
-          onChange={(e)=>setProductName(e.target.value)} required/> <br /> <br />
-          <textarea name="" id=""
-          placeholder='Product description' 
-          className='form-control'
-          onChange={(e)=>setProductDescription(e.target.value)
-          }required></textarea> <br /> <br />
+    <div
+    
+    >
 
-          <input type="number" 
-          placeholder='Product cost' 
-          className='form-control'
-          onChange={(e)=>setProductCost(e.target.value)
-          }required/> <br /> <br />
+      <div className="row justify-content-center w-100">
 
-          <input type="file" 
-          placeholder='product photo' 
-          className='form-control'
-          onChange={(e)=>setProductPhoto(e.target.files[0])}
-          required
-          /> <br /> <br />
-          
-          <input type="submit" 
-          value="Add House appliance" 
-          className='btn btn-danger'/>
-        </form>
+        {/* CARD */}
+        <div
+          className="col-md-7 col-lg-6 card border-0 rounded-5 p-5"
+        >
+
+          {/* TITLE */}
+          <h1 className='text-dark text-center fw-bold mb-2'>
+            Add House Appliance
+          </h1>
+
+          <p className='text-center text-dark mb-4'>
+            Upload and manage amazing appliance products
+          </p>
+
+          {/* STATUS */}
+          {loading && (
+            <div className='alert alert-info text-center'>
+              {loading}
+            </div>
+          )}
+
+          {error && (
+            <div className='alert alert-danger text-center'>
+              {error}
+            </div>
+          )}
+
+          {success && (
+            <div className='alert alert-success text-center'>
+              {success}
+            </div>
+          )}
+
+          {/* NAVIGATION */}
+          <div className='text-center mb-4'>
+            <Link
+              to="/"
+              className='text-dark text-decoration-none fw-bold'
+            >
+              ← View Available House Appliances
+            </Link>
+          </div>
+
+          {/* FORM */}
+          <form onSubmit={handleSubmit}>
+
+            {/* PRODUCT NAME */}
+            <label className='fw-bold mb-2 text-dark'>
+              Product Name
+            </label>
+
+            <input
+              type="text"
+              placeholder='Enter Product Name'
+              className='form-control py-3 rounded-4 mb-4 border-0 shadow-sm'
+              onChange={(e) => setProductName(e.target.value)}
+              required
+            />
+
+            {/* PRODUCT DESCRIPTION */}
+            <label className='fw-bold mb-2 text-dark'>
+              Product Description
+            </label>
+
+            <textarea
+              placeholder='Enter Product Description'
+              className='form-control py-3 rounded-4 mb-4 border-0 shadow-sm'
+              rows="4"
+              onChange={(e) => setProductDescription(e.target.value)}
+              required
+            ></textarea>
+
+            {/* PRODUCT COST */}
+            <label className='fw-bold mb-2 text-dark'>
+              Product Cost
+            </label>
+
+            <input
+              type="number"
+              placeholder='Enter Product Cost'
+              className='form-control py-3 rounded-4 mb-4 border-0 shadow-sm'
+              onChange={(e) => setProductCost(e.target.value)}
+              required
+            />
+
+            {/* PRODUCT PHOTO */}
+            <label className='fw-bold mb-2 text-dark'>
+              Product Photo
+            </label>
+
+            <input
+              type="file"
+              className='form-control py-3 rounded-4 mb-5 border-0 shadow-sm'
+              onChange={(e) => setProductPhoto(e.target.files[0])}
+              required
+            />
+
+            {/* BUTTON */}
+            <button
+              type="submit"
+              className='btn btn-dark w-100 py-3 fw-bold rounded-pill shadow-lg'
+            >
+              Add House Appliance
+            </button>
+
+          </form>
+
+        </div>
+
       </div>
+
     </div>
   )
 }
 
 export default Addproduct
-
-// kotlin
-// kotlin language
-// kotlin formatter
-

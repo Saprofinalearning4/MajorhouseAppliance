@@ -1,6 +1,6 @@
 .App {
   text-align: center;
-  background-color: blueviolet;
+  background-color: #102C26;
 }
 
 .App-logo {
@@ -63,3 +63,82 @@ nav{
 #img{
   margin-right: 5px;
 }
+#searchbar{
+  border-radius: 20px;
+  width: 90%;
+  height: 200%;
+  padding-left:20px ;
+  
+
+
+}
+#white{
+  color: white;
+}
+#text{
+  text-align: center;
+  margin-left: 40%;
+  font-size: 150%;
+}
+#buttonneon{
+  background: #111;
+  color: #0ff;
+  border: 2px solid #0ff;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-shadow: 0 0 5px #0ff;
+  box-shadow: 0 0 10px #0ff;
+}
+#btnglass{
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  color:white;
+  padding: 12px 24px;
+  border-radius: 10px;
+
+}
+#bar{
+  display: flex;
+}
+#search{
+  width: 50%;
+  height: 10px;
+}
+#sign{
+  display: flex;
+}
+/* PRODUCT CARD HOVER EFFECT */
+.product-card {
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25) !important;
+}
+.about{
+        max-Width: "800px";
+        margin: "40px auto";
+        padding: "30px";
+        border-radius: "12px";
+        box-shadow: "0 4px 15px rgba(0,0,0,0.2)";
+        background-color: "#1e1e1e";
+        color: "#ffffff";
+        line-Height: "1.6";
+}
+#sea{
+  width: 60%;
+}
+#btnsearch{
+  border-radius: 0px 20px 20px 0px;
+}
+btn{
+  background: "linear-gradient(135deg, #ff9800, #ff5722)";
+  color: "white";
+  font-Size: "18px";
+  border: "none";
+  transition: "0.3s ease-in-out";
+}
+ 
